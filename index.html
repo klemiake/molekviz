@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="hu" data-theme="vilagos">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="MolekVíz – kémia és fizika kvíz játék gimnazistáknak">
+    <title>MolekVíz – kémia és fizika kvíz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Billentyűzettel járók számára: ugrás a fő tartalomra -->
+    <a class="ugras" href="#fo">Ugrás a tartalomhoz</a>
+
+    <header class="fejlec">
+        <h1 class="logo"><span aria-hidden="true">⚛️</span> MolekVíz</h1>
+        <!-- Sötét/világos mód váltó; az aria-pressed jelzi az aktuális állapotot -->
+        <button type="button" id="temaGomb" class="gomb masodlagos" aria-pressed="false">
+            <span aria-hidden="true">🌙</span> Sötét mód
+        </button>
+    </header>
+
+    <main id="fo" tabindex="-1">
+        <noscript>
+            <p class="uzenet">A kvíz működéséhez JavaScript szükséges. Kapcsold be a böngészőben!</p>
+        </noscript>
+
+        <!-- 1. KEZDŐKÉPERNYŐ: témaválasztás -->
+        <section id="kezdo" aria-labelledby="kezdoCim">
+            <h2 id="kezdoCim" tabindex="-1">Teszteld a tudásod!</h2>
+            <p class="bevezeto">10 kérdés, 4 válasz, egy tipp kérdésenként. Válassz témát, és indulhat a játék!</p>
+
+            <form id="temaForm">
+                <fieldset class="temak">
+                    <legend>Válassz témát</legend>
+
+                    <label class="temaKartya">
+                        <input type="radio" name="tema" value="kemia" checked>
+                        <span class="temaCim"><span aria-hidden="true">🧪</span> Kémia</span>
+                        <span class="temaLeiras">Elemek, vegyületek, kémhatás</span>
+                    </label>
+
+                    <label class="temaKartya">
+                        <input type="radio" name="tema" value="fizika">
+                        <span class="temaCim"><span aria-hidden="true">🔭</span> Fizika</span>
+                        <span class="temaLeiras">Mozgás, erő, fény, elektromosság</span>
+                    </label>
+
+                    <label class="temaKartya">
+                        <input type="radio" name="tema" value="vegyes">
+                        <span class="temaCim"><span aria-hidden="true">🎲</span> Vegyes</span>
+                        <span class="temaLeiras">Kémia és fizika összekeverve</span>
+                    </label>
+                </fieldset>
+
+                <button type="submit" class="gomb elsodleges nagy">Játék indítása</button>
+            </form>
+
+            <h3>Legjobb eredményeid</h3>
+            <ul id="rekordLista" class="rekordok"></ul>
+        </section>
+
+        <!-- 2. JÁTÉKKÉPERNYŐ -->
+        <section id="jatek" aria-labelledby="kerdesSzoveg" hidden>
+            <div class="allapot">
+                <p id="haladasSzoveg" class="allapotAdat">1 / 10. kérdés</p>
+                <p class="allapotAdat">Pont: <strong id="pontKiir">0</strong></p>
+                <p class="allapotAdat">Sorozat: <strong id="sorozatKiir">0</strong> <span aria-hidden="true">🔥</span></p>
+            </div>
+
+            <!-- Haladásjelző sáv képernyőolvasóknak is -->
+            <div id="haladasSav" class="sav" role="progressbar" aria-label="Haladás" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+                <div id="haladasToltes" class="savToltes"></div>
+            </div>
+
+            <h2 id="kerdesSzoveg" class="kerdes" tabindex="-1"></h2>
+
+            <div id="valaszok" class="valaszok" role="group" aria-labelledby="kerdesSzoveg"></div>
+
+            <!-- Visszajelzés: az aria-live miatt a képernyőolvasó felolvassa -->
+            <div id="visszajelzes" class="visszajelzes" role="status" aria-live="polite"></div>
+
+            <div class="muveletek">
+                <button type="button" id="tippGomb" class="gomb masodlagos">
+                    <span aria-hidden="true">💡</span> Tipp (−5 pont)
+                </button>
+                <button type="button" id="kovetkezoGomb" class="gomb elsodleges" hidden>Következő kérdés</button>
+            </div>
+
+            <p class="sugo">Billentyűk: 1–4 a válaszokhoz, Enter a továbblépéshez.</p>
+        </section>
+
+        <!-- 3. EREDMÉNYKÉPERNYŐ -->
+        <section id="eredmeny" aria-labelledby="eredmenyCim" hidden>
+            <h2 id="eredmenyCim" tabindex="-1">Vége a játéknak!</h2>
+            <p class="nagyPont"><span id="vegPont">0</span> pont</p>
+            <p id="vegSzoveg" class="bevezeto"></p>
+            <p id="rekordUzenet" class="rekordUzenet" role="status"></p>
+
+            <div class="muveletek">
+                <button type="button" id="ujraGomb" class="gomb elsodleges">Új játék ugyanebben a témában</button>
+                <button type="button" id="fomenuGomb" class="gomb masodlagos">Főmenü</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="lablec">
+        <p>Oktatási prototípus. Minden tartalom fiktív/általános tananyag, személyes adatot nem kezel. Az eredmények csak ebben a böngészőben (localStorage) tárolódnak.</p>
+        <p>Készült AI-asszisztens segítségével (vibe kódolás).</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
